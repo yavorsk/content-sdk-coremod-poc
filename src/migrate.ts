@@ -4,19 +4,20 @@ import * as path from "path";
 import { createFile, runLintAndFix } from "./helpers";
 
 // the path to the customer's Next.js application root
-// This should be dynamic in a final CLI, but for setup, assume it's one level up.
+// This should be dynamic in a final CLI
 const TARGET_APP_ROOT = path.resolve("../nextjs"); // Adjust this path!
-// the path to the target application's tsconfig.json;
-const TSCONFIG_PATH = path.join(TARGET_APP_ROOT, "tsconfig.json");
 
 // --- Main Migration Function ---
 async function runMigration() {
   console.log(`Starting migration using ts-morph...`);
 
+  // the path to the target application's tsconfig.json;
+  const tsConfigPath = path.join(TARGET_APP_ROOT, "tsconfig.json");
+
   // Initialize Project with the target app's tsconfig.
   // This is CRITICAL for type resolution and path mapping.
   const project = new Project({
-    tsConfigFilePath: TSCONFIG_PATH,
+    tsConfigFilePath: tsConfigPath,
   });
 
   // ---------------- transform sitecore.cli.config.ts
